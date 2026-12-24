@@ -8,15 +8,20 @@
     "Browser simulation · newest query wins",
     "Browser simulation · draft survives interruption",
     "Browser simulation · second window reads saved value",
+    "Browser simulation · cancelling a failed edit restores the last committed value",
     "Local service · no page overflow at 320, 360, 390, 430, 768, 1024, 1440 CSS px",
     "Local service · newest query wins",
     "Local service · draft survives interruption",
-    "Local service · second window reads saved value"
+    "Local service · second window reads saved value",
+    "Local service · cancelling a failed edit restores the last committed value"
   ],
   "captures": [
     "overview",
+    "search",
     "before",
+    "reconnected",
     "after",
-    "mobile"
+    "mobile",
+    "failure"
   ]
 }

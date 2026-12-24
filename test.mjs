@@ -132,6 +132,7 @@ try {
     await page.waitForFunction(() => document.querySelectorAll('#list .entry').length === 1)
     await page.evaluate(() => new Promise((r) => setTimeout(r, 400)))
     test((await txt('#list')).includes('Support Ticket'), tag + ' · newest query wins')
+    await image('search')
     await fill('#name', 'Atlas planning')
     await click('#offline')
     await $('#retry').waitFor()
@@ -143,6 +144,8 @@ try {
     )
     await image('before')
     await click('#retry')
+    await wait('#list', 'Support Ticket')
+    await image('reconnected')
     await wait('#list', 'Support Ticket')
     await click('#save')
     await wait('#saved', 'Saved · Atlas planning')
@@ -156,9 +159,30 @@ try {
       tag + ' · second window reads saved value',
     )
     await tab.close()
+    await fill('#name', 'Unsaved draft')
+    await $('#fail').check()
+    await click('#save')
+    await wait('#saved', 'Draft retained')
+    await image('failure')
+    await click('[type=reset]')
+    test(
+      (await $('#name').inputValue()) === 'Atlas planning',
+      tag + ' · cancelling a failed edit restores the last committed value',
+    )
 
     await fit()
   }
+
+  const expectedLocale = (await $('html').getAttribute('lang')) === 'ar' ? 'ar/' : ''
+  assert.equal(
+    await $('[data-study]').getAttribute('href'),
+    'https://ethanchen7vm.github.io/ethanchen7vm/' + expectedLocale + name + '/',
+  )
+  assert.equal(
+    await $('[data-repo]').getAttribute('href'),
+    'https://github.com/ethanchen7vm/' + name,
+  )
+  await fit()
 
   assert.deepEqual([...problems], [])
   const report = {

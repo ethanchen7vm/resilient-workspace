@@ -2,7 +2,7 @@ TAP version 13
 # Subtest: Reject invalid writes and read committed state after reopening
 ok 1 - Reject invalid writes and read committed state after reopening
   ---
-  duration_ms: 13.3506
+  duration_ms: 14.9386
   type: 'test'
   ...
 1..1
@@ -13,4 +13,4 @@ ok 1 - Reject invalid writes and read committed state after reopening
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 85.2168
+# duration_ms 114.7027

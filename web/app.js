@@ -124,6 +124,7 @@ function pulse(s) {
   })
   $('form').onsubmit = async (e) => {
     e.preventDefault()
+    say('')
     $('#save').disabled = true
     try {
       if (offline || $('#fail').checked) throw Error('Save failed · Draft retained')
