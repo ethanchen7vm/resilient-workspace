@@ -1,0 +1,22 @@
+{
+  "project": "resilient-workspace",
+  "mode": "local build",
+  "browser": "Chromium 159.0.8154.113",
+  "node": "v24.22.3",
+  "checks": [
+    "Browser simulation · no page overflow at 320, 360, 390, 430, 768, 1024, 1440 CSS px",
+    "Browser simulation · newest query wins",
+    "Browser simulation · draft survives interruption",
+    "Browser simulation · second window reads saved value",
+    "Local service · no page overflow at 320, 360, 390, 430, 768, 1024, 1440 CSS px",
+    "Local service · newest query wins",
+    "Local service · draft survives interruption",
+    "Local service · second window reads saved value"
+  ],
+  "captures": [
+    "overview",
+    "before",
+    "after",
+    "mobile"
+  ]
+}
