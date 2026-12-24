@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PulseBoard · Reliable workspace saves · VerisMetric</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-page="1">
+    <header>
+      <a class="brand" href="https://github.com/ethanchen7vm"><b>V</b> VerisMetric</a
+      ><a href="https://github.com/ethanchen7vm/resilient-workspace">Source &amp; tests ↗</a>
+    </header>
+    <main>
+      <div class="intro compact">
+        <div>
+          <small>05　/　DEPLOYMENT & PERSISTENCE</small>
+          <h1>PulseBoard</h1>
+        </div>
+        <span id="engine" class="tag">Sample data</span>
+      </div>
+      <p class="prompt">
+        Try a failed save. Clear the failure and retry, then open a second window to check the
+        result.
+      </p>
+      <div id="demo"></div>
+      <div role="status" id="note"></div>
+      <div class="proof grid tight">
+        <section>
+          <small>FAILURE MODE</small>
+          <h2>Weak connection</h2>
+          <p>
+            A late search response can overwrite newer results. A failed save can erase a draft.
+          </p>
+        </section>
+        <section>
+          <small>ENGINEERING FIX</small>
+          <h2>Durable changes</h2>
+          <p>
+            Sequence search responses, keep drafts editable and verify committed data in another
+            tab.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      VerisMetric · In-house engineering demo. Use synthetic data only.
+      <a href="https://github.com/ethanchen7vm/resilient-workspace#verification"
+        >Reproduce the checks ↗</a
+      >
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
